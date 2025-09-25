@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   python-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       max-parallel: 4
       matrix:
@@ -41,7 +41,7 @@ jobs:
           python -m poetry run pytest
 
   javascript-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,7 +64,7 @@ jobs:
         run: yarn test
 
   container-image:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: [python-test, javascript-test]
 
     strategy:
